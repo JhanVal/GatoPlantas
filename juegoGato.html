@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gato de Plantas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <h1>Practica el nombre de las plantas (serie de 3 rondas)</h1>
+
+        <section class="instructions">
+
+            <h3>Haz 3 en línea para ganar una ronda. Toca un cuadro y responde la pregunta</h3>
+
+            <ul class="plant-list">
+<!--                 <li>🌹 Rosa</li>
+                <li>🌻 Girasol</li>
+                <li>🌵 Cactus</li>
+                <li>🌼 Manzanilla</li>
+                <li>🌿 Romero</li>
+                <li>🍃 Orégano</li> -->
+            </ul>
+
+        </section>
+
+        <section id="scoreboard">
+            <div>Player❌= <span id="scoreX">0</span></div>
+            <div>Player⭕= <span id="scoreO">0</span></div>
+            <div>🔄 Ronda: <span id="roundInfo">1 / 3</span></div>
+            <div>🏆 Meta: <span id="targetGoal">2</span></div>
+        </section>
+
+        <div id="turn">Turno del jugador X</div>
+
+        <section class="board">
+
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+
+        </section>
+
+        <button id="restart">Reiniciar serie</button>
+
+    </main>
+
+    <!-- MODAL DE PREGUNTAS -->
+
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <h2>Pregunta sobre plantas</h2>
+            <p id="questionText"></p>
+            <div id="answers" class="answers"></div>
+            <button id="closeModal">
+                Cerrar
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL DE GANADOR -->
+
+    <div id="winnerModal" class="modal">
+        <div class="winner-content">
+            <div class="winner-icon">
+                🙂🌻
+            </div>
+            <h2 id="winnerTitle"></h2>
+            <p id="winnerMessage"></p>
+            <button id="playAgainBtn">Continuar</button>
+        </div>
+    </div>
+
+    <script src="gatoPlantas.js"></script>
+
+</body>
+</html>

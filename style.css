@@ -1,0 +1,354 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-size: 1rem;
+}
+
+body{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:8px;
+
+    font-family:"Segoe UI",sans-serif;
+
+    background:url("FondoMagic.jpg");
+    background-position:center;
+    background-size:cover;
+    background-repeat:no-repeat;
+    height: 100vh;
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+.container{
+    width:min(95vw,700px);
+    background:rgba(220, 249, 250, 0.808);
+    backdrop-filter: blur(2px);
+    border-radius:16px;
+    padding:12px;
+    text-align:center;
+    box-shadow:0 15px 15px rgb(0, 0, 0);
+}
+
+.logo{
+       filter: drop-shadow(0 5px 3px rgb(0, 0, 0)) ; 
+}
+
+.containerA{
+    width:min(95vw,700px);
+    background:rgba(10, 189, 255, 0.477);
+    backdrop-filter: blur(2.5px);
+    border-radius:16px;
+    padding:22px;
+    text-align:center;
+    box-shadow:0 15px 15px rgb(0, 0, 0);
+}
+
+
+/* =========================
+   TITULOS
+========================= */
+
+h1{
+    color:#1b4332;
+    margin-bottom:8px;
+}
+
+.instructions h3{
+    color:#2d6a4f;
+    margin-bottom:0;
+}
+
+/* =========================
+   PLANTAS
+========================= */
+
+.instructions{
+    background:#d8f3dc;
+    border:2px solid #95d5b2;
+    border-radius:12px;
+    padding:8px;
+    margin-bottom:8px;
+}
+
+.plant-list{
+    list-style:none;
+    display:grid;
+    grid-template-columns:
+        repeat(3,1fr);
+    gap:4px 12px;
+
+    padding:0;
+    margin:0;
+}
+
+/* =========================
+   MARCADOR
+========================= */
+
+#scoreboard{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:8px;
+    font-weight:700;
+    color:#1b4332;
+}
+
+#turn{
+    margin-bottom:10px;
+    font-size:.95rem;
+    font-weight:bold;
+    color:#2d6a4f;
+}
+
+/* =========================
+   TABLERO
+========================= */
+
+.board{
+/*     width:60%; */
+/*     height: 20%; */
+    max-width:30%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:
+        repeat(3,1fr);
+    gap:8px;
+}
+
+.cell{
+    aspect-ratio:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#95d5b2;
+    box-shadow: inset 0px -6px 6px black;
+    border:2px solid #52b788;
+    border-radius:12px;
+    font-size:2rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.cell:hover{
+    background:#53b383;
+    transform:scale(1.03);
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+#restart,
+#closeModal,
+#playAgainBtn{
+    border:none;
+    border-radius:10px;
+    background:#2d6a4f;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+    padding:10px 18px;
+    transition:.2s;
+    font-size: .8rem;
+}
+
+#iniciar {
+    border:none;
+    border-radius:10px;
+    background:#ffffff;
+    color:rgb(0, 0, 0);
+    cursor:pointer;
+    font-weight:bold;
+    padding:10px 18px;
+    transition:.2s;
+    font-size: .8rem;
+    margin-top: 20px;
+}
+
+#restart{
+    margin-top:12px;
+}
+
+#closeModal{
+    margin-top:14px;
+    background:#495057;
+}
+
+#restart:hover,
+#closeModal:hover,
+#playAgainBtn:hover, #iniciar:hover{
+    background:#1b4332;
+}
+
+/* =========================
+   MODALES
+========================= */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.6);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:15px;
+}
+
+.modal-content,
+.winner-content{
+    width:min(420px,90vw);
+    background:white;
+    border:4px solid #52b788;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+.modal-content h2,
+.winner-content h2{
+    color:#1b4332;
+    margin-bottom:12px;
+}
+
+#questionText{
+    font-size:1rem;
+    margin-bottom:12px;
+}
+
+/* =========================
+   RESPUESTAS
+========================= */
+
+.answers{
+    display:grid;
+    gap:10px;
+}
+
+.answer-btn{
+    border:none;
+    border-radius:10px;
+    background:#95d5b2;
+    padding:12px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.answer-btn:hover{
+    background:#74c69d;
+}
+
+/* =========================
+   GANADOR
+========================= */
+
+.winner-icon{
+    font-size:4rem;
+    margin-bottom:10px;
+}
+
+#winnerMessage{
+    margin-top:10px;
+    margin-bottom:16px;
+    color:#344e41;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width:768px){
+
+    body {
+        font-size: 2rem;
+    }
+    .container{
+        padding:10px;
+    }
+
+    .board{
+        max-width:600px;
+    }
+
+    .cell{
+        font-size:1.8rem;
+    }
+
+    .plant-list{
+        gap:4px 8px;
+    }
+
+}
+
+/* =========================
+   MOVIL
+========================= */
+
+@media (max-width:480px){
+
+    h1, h2{
+        font-size:1.3rem;
+    }
+
+    .instructions h3{
+        font-size:.9rem;
+    }
+
+    .plant-list{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .containerA{
+        margin: 20px;
+    }
+
+    .container{
+        margin: 20px;
+        padding: 20px;
+    }
+
+    .plant-list li{
+        font-size:.85rem;
+    }
+
+    .board{
+        max-width:260px;
+    }
+
+    .cell{
+        font-size:1rem;
+    }
+
+    #scoreboard{
+        gap:10px;
+        font-size:.9rem;
+    }
+
+    #turn{
+        font-size:.9rem;
+    }
+
+    #restart{
+        margin-top:10px;
+    }
+}
